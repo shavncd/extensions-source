@@ -145,9 +145,8 @@ abstract class Kumanga : KeiSource() {
         },
     )
 
-    private fun Document.infoValue(title: String): String? =
-        selectFirst(".media-info-list__item:has(.media-info-list__title:contains($title)) .media-info-list__value")?.textOrNull()
-            ?: selectFirst("div:matchesOwn(^\\s*${Regex.escape(title)}) + div")?.textOrNull()
+    private fun Document.infoValue(title: String): String? = selectFirst(".media-info-list__item:has(.media-info-list__title:contains($title)) .media-info-list__value")?.textOrNull()
+        ?: selectFirst("div:matchesOwn(^\\s*${Regex.escape(title)}) + div")?.textOrNull()
 
     private suspend fun readChaptersFromWebView(
         mangaUrl: String,
