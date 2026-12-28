@@ -1,11 +1,23 @@
 package eu.kanade.tachiyomi.extension.es.kumanga
 
+import kotlinx.serialization.json.Json
 import org.jsoup.Jsoup
 import org.junit.Assert.assertEquals
+import org.junit.BeforeClass
 import org.junit.Test
+import uy.kohesive.injekt.Injekt
+import uy.kohesive.injekt.api.addSingleton
 import kotlin.io.encoding.Base64
 
 class ChapterParserTest {
+
+    companion object {
+        @JvmStatic
+        @BeforeClass
+        fun setUp() {
+            Injekt.addSingleton(Json { ignoreUnknownKeys = true })
+        }
+    }
 
     private val baseUrl = "https://www.kumanga.com/manga/6800/real-man"
 
