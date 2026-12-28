@@ -77,7 +77,7 @@ internal object ChapterParser {
         listed: List<SChapter>,
         expectedExtraCount: Int? = null,
     ): List<SChapter> {
-        val listedNumbers = listed.mapNotNull { it.number.takeUnless(Double::isNaN) }.toSet()
+        val listedNumbers = listed.mapNotNull { it.number?.takeUnless(Double::isNaN) }.toSet()
         val listedLast = listed.lastOrNull()?.number?.takeUnless(Double::isNaN)
 
         val candidates = document.select("script:not([src])")

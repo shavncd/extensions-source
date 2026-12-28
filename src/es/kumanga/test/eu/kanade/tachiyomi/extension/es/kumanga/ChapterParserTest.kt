@@ -39,11 +39,11 @@ class ChapterParserTest {
         assertEquals(4, chapters.size)
         assertEquals("/manga/6800/capitulo/280", chapters[0].url)
         assertEquals("Capítulo 280", chapters[0].name)
-        assertEquals(280.0, chapters[0].number, 0.001)
+        assertEquals(280.0, chapters[0].number!!, 0.001)
         assertEquals("Capítulo 279: El inicio", chapters[1].name)
         assertEquals("/manga/6800/capitulo/278.5", chapters[2].url)
         assertEquals("Capítulo 278.5: Extra", chapters[2].name)
-        assertEquals(278.5, chapters[2].number, 0.001)
+        assertEquals(278.5, chapters[2].number!!, 0.001)
         assertEquals("Capítulo 278", chapters[3].name)
     }
 
